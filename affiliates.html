@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07E42B" />
+    <title>Affiliates &amp; Partner Shops | LowPopGrading</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="affiliates">
+    <div id="site-header"></div>
+
+    <main style="flex: 1;">
+      <div class="page-banner">
+        <div class="container">
+          <p class="kicker">Affiliate Program</p>
+          <h1>Built for Card Shops, Streamers &amp; Community Pages</h1>
+          <p>Dedicated partner pricing, batch submission tools, and recurring margins for approved local card shops and collector communities.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container grid-2" style="align-items:start;">
+          <div class="card">
+            <span class="badge" style="margin-bottom:0.6rem;">Illustrative Partner Estimator</span>
+            <h2 style="margin:0 0 0.45rem; font-size:1.35rem;">Estimate Your Shop / Page Earnings</h2>
+            <p class="text-muted" style="font-size:0.84rem; margin:0 0 1rem;">Exact wholesale partner rates are kept private and confirmed upon account approval.</p>
+            <div class="field">
+              <label class="label" for="affCardsRange">Cards submitted per month: <strong id="affCardsVal" class="text-green">60</strong></label>
+              <input id="affCardsRange" type="range" min="10" max="500" step="10" value="60" style="width:100%;" />
+            </div>
+            <div class="field">
+              <label class="label" for="affPartnerCost">Estimated partner cost (€ / card)</label>
+              <input id="affPartnerCost" type="number" min="5" max="35" value="15" class="input" />
+            </div>
+            <div class="field">
+              <label class="label" for="affRetailPrice">Price you charge collectors (€ / card)</label>
+              <input id="affRetailPrice" type="number" min="10" max="50" value="20" class="input" />
+            </div>
+            <div id="affCalcResult" class="card" style="background:#140c1f; color:#ffffff; border-color:#2e1f45; margin-top:1rem;"></div>
+          </div>
+
+          <form id="affiliateForm" class="card">
+            <span class="badge" style="margin-bottom:0.6rem;">Apply Now</span>
+            <h2 style="margin:0 0 0.85rem; font-size:1.35rem;">Become a LowPopGrading Affiliate</h2>
+            <div class="field">
+              <label class="label" for="affName">Shop or Page Name</label>
+              <input id="affName" class="input" placeholder="e.g. Milano Card Vault / @pokepage" required />
+            </div>
+            <div class="field">
+              <label class="label" for="affType">Partner Type</label>
+              <select id="affType" class="select">
+                <option>Local Card Shop (LGS)</option>
+                <option>Instagram / TikTok / YouTube Page</option>
+                <option>Live Breaker / Streamer</option>
+                <option>Online Store</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="affEmail">Contact Email</label>
+              <input id="affEmail" type="email" class="input" placeholder="partner@yourshop.com" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-full btn-lg">Submit Affiliate Application (Demo)</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

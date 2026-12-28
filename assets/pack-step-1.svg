@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#F5F5F7"/>
+  <!-- Subtle technical drafting guides -->
+  <line x1="0" y1="340" x2="640" y2="340" stroke="#E2E5EB" stroke-width="1.5"/>
+  <line x1="160" y1="0" x2="160" y2="400" stroke="#ECEEF2" stroke-width="1"/>
+  <line x1="480" y1="0" x2="480" y2="400" stroke="#ECEEF2" stroke-width="1"/>
+
+  <!-- Soft contact shadow -->
+  <ellipse cx="320" cy="342" rx="108" ry="12" fill="#DDE1E8"/>
+
+  <!-- Penny sleeve back sheet -->
+  <rect x="226" y="152" width="188" height="186" rx="4" fill="#E8F1F8" fill-opacity="0.72" stroke="#1A1026" stroke-width="2"/>
+  <path d="M226 152 L240 144 L400 144 L414 152" fill="#F2F7FB" stroke="#1A1026" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Trading card sliding downward -->
+  <g transform="translate(0,-42)">
+    <rect x="242" y="102" width="156" height="218" rx="6" fill="#FFFFFF" stroke="#1A1026" stroke-width="2.5"/>
+    <rect x="252" y="112" width="136" height="198" rx="3" fill="#2A1B3D" stroke="#1A1026" stroke-width="1.5"/>
+    <!-- Card header bar -->
+    <rect x="262" y="122" width="84" height="10" rx="2" fill="#F5F5F7" fill-opacity="0.9"/>
+    <circle cx="372" cy="127" r="7" fill="#07E42B"/>
+    <!-- Art window -->
+    <rect x="262" y="140" width="116" height="86" fill="#3B2457" stroke="#1A1026" stroke-width="1.5"/>
+    <path d="M262 206 L296 172 L322 198 L348 164 L378 206 L378 226 L262 226 Z" fill="#6D44A3"/>
+    <circle cx="348" cy="158" r="10" fill="#07E42B" fill-opacity="0.88"/>
+    <!-- Card stat lines -->
+    <rect x="262" y="240" width="96" height="7" fill="#D8CFE6"/>
+    <rect x="262" y="254" width="116" height="5" fill="#9D8DB3"/>
+    <rect x="262" y="265" width="82" height="5" fill="#9D8DB3"/>
+    <rect x="262" y="284" width="60" height="7" fill="#D8CFE6"/>
+    <circle cx="364" cy="288" r="6" fill="#C9BFD8"/>
+  </g>
+
+  <!-- Penny sleeve front translucent overlay -->
+  <rect x="226" y="152" width="188" height="186" rx="4" fill="#FFFFFF" fill-opacity="0.34" stroke="#1A1026" stroke-width="2.5"/>
+  <!-- Diagonal optical sheen lines -->
+  <path d="M236 164 L294 164 L236 222 Z" fill="#FFFFFF" fill-opacity="0.55"/>
+  <line x1="252" y1="326" x2="386" y2="192" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.45"/>
+  <line x1="286" y1="326" x2="404" y2="208" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.4"/>
+  <!-- Sleeve heat-sealed side rims -->
+  <line x1="234" y1="154" x2="234" y2="336" stroke="#1A1026" stroke-width="1" stroke-opacity="0.28"/>
+  <line x1="406" y1="154" x2="406" y2="336" stroke="#1A1026" stroke-width="1" stroke-opacity="0.28"/>
+
+  <!-- Motion guides -->
+  <line x1="208" y1="78" x2="208" y2="128" stroke="#07E42B" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="432" y1="78" x2="432" y2="128" stroke="#07E42B" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- Prominent #07E42B downward slide arrow -->
+  <g transform="translate(320, 34)">
+    <line x1="0" y1="0" x2="0" y2="34" stroke="#1A1026" stroke-width="9" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="0" y2="34" stroke="#07E42B" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M-12 24 L0 38 L12 24" fill="none" stroke="#1A1026" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-12 24 L0 38 L12 24" fill="none" stroke="#07E42B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

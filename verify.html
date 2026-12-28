@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07E42B" />
+    <title>QR Certificate Verification &amp; Pop Report | LowPopGrading</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="verify">
+    <div id="site-header"></div>
+
+    <main style="flex: 1;">
+      <div class="page-banner">
+        <div class="container">
+          <p class="kicker">QR Certificate Verification</p>
+          <h1>Verify a Graded Slab</h1>
+          <p>Enter or scan a slab certificate number to view the official grade, subgrades, Population Report, and lab inspection photos.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container" style="max-width:58rem;">
+          <form id="qrForm" class="card" style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <input id="qrInput" class="input" style="flex:1; min-width:210px;" placeholder="Enter QR Cert ID (e.g. C9828786)" required />
+            <button type="submit" class="btn btn-primary">Verify Certificate</button>
+          </form>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.5rem; font-size:0.84rem;">
+            <span class="text-muted">Demo QR Slabs:</span>
+            <button type="button" class="btn btn-outline btn-sm" data-qr-sample="C9828786">C9828786 (Mega Gengar 10)</button>
+            <button type="button" class="btn btn-outline btn-sm" data-qr-sample="C9828791">C9828791 (Gengar Fossil 9.5)</button>
+            <button type="button" class="btn btn-outline btn-sm" data-qr-sample="C9828794">C9828794 (Charizard ex 9)</button>
+            <button type="button" class="btn btn-outline btn-sm" data-qr-sample="C9828799">C9828799 (Pikachu 8.5)</button>
+          </div>
+
+          <div id="qrCertContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#F5F5F7"/>
+  <line x1="0" y1="340" x2="640" y2="340" stroke="#E2E5EB" stroke-width="1.5"/>
+
+  <!-- Soft shadow beneath isometric sandwich -->
+  <polygon points="104,264 326,338 548,256 326,184" fill="#DDE1E8"/>
+
+  <!-- Bottom corrugated kraft cardboard sheet -->
+  <polygon points="106,242 326,314 542,232 322,162" fill="#D6B88D" stroke="#1A1026" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Left corrugated thickness edge -->
+  <polygon points="106,242 326,314 326,328 106,256" fill="#C3A072" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Right corrugated thickness edge -->
+  <polygon points="326,314 542,232 542,246 326,328" fill="#B38F62" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Fluted edge ticks -->
+  <path d="M130 250 v14 M154 258 v14 M178 266 v14 M202 274 v14 M226 282 v14 M250 290 v14 M274 298 v14 M298 306 v14" stroke="#8C6D46" stroke-width="1.6"/>
+  <path d="M350 305 v14 M374 296 v14 M398 287 v14 M422 278 v14 M446 269 v14 M470 260 v14 M494 251 v14 M518 242 v14" stroke="#7A5D3B" stroke-width="1.6"/>
+
+  <!-- Middle stack of semi-rigid card holders -->
+  <polygon points="154,218 326,274 494,210 322,154" fill="#E8F1F8" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="154,218 326,274 326,294 154,238" fill="#CBD8E6" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="326,274 494,210 494,230 326,294" fill="#B2C3D4" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="154" y1="225" x2="326" y2="281" stroke="#FFFFFF" stroke-width="1.4"/>
+  <line x1="154" y1="231" x2="326" y2="287" stroke="#FFFFFF" stroke-width="1.4"/>
+  <line x1="326" y1="281" x2="494" y2="217" stroke="#E2EBF4" stroke-width="1.4"/>
+  <line x1="326" y1="287" x2="494" y2="223" stroke="#E2EBF4" stroke-width="1.4"/>
+
+  <!-- Top corrugated kraft cardboard sheet (floating slightly to show sandwich structure) -->
+  <polygon points="106,158 326,230 542,148 322,78" fill="#DFC39B" stroke="#1A1026" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="106,158 326,230 326,244 106,172" fill="#C3A072" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="326,230 542,148 542,162 326,244" fill="#B38F62" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M130 166 v14 M154 174 v14 M178 182 v14 M202 190 v14 M226 198 v14 M250 206 v14 M274 214 v14 M298 222 v14" stroke="#8C6D46" stroke-width="1.6"/>
+  <path d="M350 221 v14 M374 212 v14 M398 203 v14 M422 194 v14 M446 185 v14 M470 176 v14 M494 167 v14 M518 158 v14" stroke="#7A5D3B" stroke-width="1.6"/>
+
+  <!-- Clean #07E42B painter's tape strips securing left & right edges -->
+  <!-- Left edge tape strip -->
+  <polygon points="184,183 224,196 224,274 184,261" fill="#07E42B" fill-opacity="0.92" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="184,183 224,196 254,184 214,171" fill="#3DF25B" fill-opacity="0.95" stroke="#1A1026" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Right edge tape strip -->
+  <polygon points="412,197 452,182 452,260 412,275" fill="#07E42B" fill-opacity="0.92" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="412,197 452,182 422,171 382,186" fill="#3DF25B" fill-opacity="0.95" stroke="#1A1026" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Subtle compression arrows -->
+  <g transform="translate(324, 34)">
+    <line x1="0" y1="0" x2="0" y2="28" stroke="#1A1026" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-7 21 L0 30 L7 21" fill="none" stroke="#1A1026" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <pattern id="bubbles" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="6" fill="#FFFFFF" fill-opacity="0.58" stroke="#8FA4B8" stroke-width="1"/>
+      <circle cx="7" cy="7" r="1.6" fill="#FFFFFF" fill-opacity="0.95"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="400" fill="#F5F5F7"/>
+  <line x1="0" y1="354" x2="640" y2="354" stroke="#E2E5EB" stroke-width="1.5"/>
+
+  <!-- Contact shadow under shipping box -->
+  <polygon points="150,296 320,356 490,296 320,236" fill="#DDE1E8"/>
+
+  <!-- Open corrugated shipping box back inner flaps -->
+  <polygon points="164,200 320,144 268,94 114,148" fill="#DFC39B" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="320,144 476,200 526,148 372,94" fill="#D6B88D" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Box interior cavity -->
+  <polygon points="164,200 320,144 476,200 320,256" fill="#9E7D52" stroke="#1A1026" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Corner protective padding blocks inside box -->
+  <polygon points="184,200 220,187 242,195 206,208" fill="#ECEFF4" stroke="#1A1026" stroke-width="1.6"/>
+  <polygon points="400,195 422,187 458,200 436,208" fill="#ECEFF4" stroke="#1A1026" stroke-width="1.6"/>
+
+  <!-- Bubble-wrapped card bundle descending neatly into the box -->
+  <g transform="translate(0, -18)">
+    <polygon points="212,138 320,176 428,136 320,98" fill="#E8F1F8" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="212,138 320,176 320,206 212,168" fill="#D6E3EE" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="320,176 428,136 428,166 320,206" fill="#C2D3E3" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Inner kraft sandwich hint beneath wrap -->
+    <polygon points="242,138 320,164 398,136 320,110" fill="#D6B88D" fill-opacity="0.72" stroke="#1A1026" stroke-width="1.2"/>
+    <!-- Bubble wrap overlay pattern -->
+    <polygon points="212,138 320,176 428,136 320,98" fill="url(#bubbles)"/>
+    <polygon points="212,138 320,176 320,206 212,168" fill="url(#bubbles)"/>
+    <polygon points="320,176 428,136 428,166 320,206" fill="url(#bubbles)"/>
+    <!-- #07E42B green tape band across bundle -->
+    <polygon points="258,122 276,115 384,152 366,159" fill="#07E42B" fill-opacity="0.9" stroke="#1A1026" stroke-width="1.6"/>
+  </g>
+
+  <!-- Shipping box front walls -->
+  <polygon points="164,200 320,256 320,342 164,286" fill="#D6B88D" stroke="#1A1026" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="320,256 476,200 476,286 320,342" fill="#C3A072" stroke="#1A1026" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Box front open flaps folded outward -->
+  <polygon points="164,200 320,256 266,296 112,240" fill="#E3CBA7" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="320,256 476,200 530,240 374,296" fill="#D6B88D" stroke="#1A1026" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Minimal shipping label icon on front-right wall -->
+  <polygon points="354,288 430,260 430,296 354,324" fill="#FFFFFF" stroke="#1A1026" stroke-width="1.8"/>
+  <line x1="364" y1="296" x2="404" y2="281" stroke="#1A1026" stroke-width="3"/>
+  <line x1="364" y1="306" x2="420" y2="285" stroke="#9CA3AF" stroke-width="2"/>
+  <line x1="364" y1="314" x2="394" y2="303" stroke="#9CA3AF" stroke-width="2"/>
+
+  <!-- Prominent #07E42B placement arrow above bundle -->
+  <g transform="translate(320, 26)">
+    <line x1="0" y1="0" x2="0" y2="38" stroke="#1A1026" stroke-width="9" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="0" y2="38" stroke="#07E42B" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M-12 28 L0 42 L12 28" fill="none" stroke="#1A1026" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-12 28 L0 42 L12 28" fill="none" stroke="#07E42B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07E42B" />
+    <title>LowPopGrading | Precision Card Grading &amp; QR Verification</title>
+    <meta
+      name="description"
+      content="LowPopGrading — precision Pokémon trading card grading with live card lookup, order tracking, Population Reports, and QR verification."
+    />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="home">
+    <div id="site-header"></div>
+
+    <main style="flex: 1;">
+      <!-- Hero -->
+      <section class="lpg-hero">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title" data-i18n="heroTitle">Built for Collectors Chasing Low Pop 10s</h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              LowPopGrading combines optical microscope inspection, transparent 4-point subgrades, live Population Reports, and an interactive QR certificate experience on every slab.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent btn-lg" href="services.html" data-i18n="heroStart">Start an Order</a>
+              <a class="btn btn-silver btn-lg" href="verify.html" data-i18n="heroQr">Verify a Card</a>
+            </div>
+            <div class="hero-metrics">
+              <div><strong>4</strong><span data-i18n="metricSub">Transparent Subgrades</span></div>
+              <div><strong>10×</strong><span data-i18n="metricZoom">Optical Defect Photos</span></div>
+              <div><strong>Live</strong><span data-i18n="metricPop">Permanent Pop Report</span></div>
+            </div>
+          </div>
+
+          <div class="slab-stage">
+            <div class="hero-slab-3d" id="heroSlab3D" data-slab-state="poster">
+              <img
+                src="gengar.png"
+                alt="LowPopGrading Mega Gengar ex #284/217 graded 10 GEM MINT"
+                class="hero-slab-poster"
+                draggable="false"
+              />
+              <canvas
+                id="heroSlabCanvas"
+                class="hero-slab-canvas"
+                aria-label="Interactive 3D view of LowPopGrading Mega Gengar ex 10 GEM MINT slab"
+                role="img"
+              ></canvas>
+              <span id="slabDragHint" class="slab-drag-hint">Drag to rotate 360°</span>
+              <div class="hero-slab-controls">
+                <button type="button" id="slabResetBtn" class="slab-ctrl-btn" title="Reset angle" aria-label="Reset 3D angle">↺</button>
+                <button type="button" id="slabSpinToggle" class="slab-ctrl-btn" title="Pause or resume rotation" aria-label="Pause or resume rotation"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About LowPopGrading -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker" data-i18n="aboutKicker">About LowPopGrading</p>
+            <h2 class="section-title" data-i18n="aboutTitle">A Modern Grading House Built Around Transparency</h2>
+            <p class="text-muted" data-i18n="aboutDesc">
+              We created LowPopGrading to solve what collectors hate most: mystery grades, slow turnarounds, and zero proof. Every slab is backed by optical defect photography, a permanent Pop Report, and an interactive QR experience.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card card-hover feature-card">
+              <div class="feature-card-meta">
+                <span>01 · Inspection</span>
+                <span class="feature-card-tag">10× Optical</span>
+              </div>
+              <h3 style="margin:0; font-size:1.15rem;">Microscope Defect Mapping</h3>
+              <p class="text-muted" style="margin:0; font-size:0.9rem;">Every corner, edge, and surface flaw is photographed under 10× optics with grader comments on your card's QR verification page.</p>
+              <a href="verify.html" class="text-green" style="font-size:0.85rem; font-weight:600; margin-top:auto;">Inspect sample report →</a>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-card-meta">
+                <span>02 · Encapsulation</span>
+                <span class="feature-card-tag">Archival Case</span>
+              </div>
+              <h3 style="margin:0; font-size:1.15rem;">Tamper-Evident Collector Slabs</h3>
+              <p class="text-muted" style="margin:0; font-size:0.9rem;">Ultrasonically sealed UV-resistant holders with high-contrast authentication labels, four subgrades, and a unique QR code.</p>
+              <a href="services.html" class="text-green" style="font-size:0.85rem; font-weight:600; margin-top:auto;">View grading tiers →</a>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-card-meta">
+                <span>03 · Registry</span>
+                <span class="feature-card-tag">Live Pop Data</span>
+              </div>
+              <h3 style="margin:0; font-size:1.15rem;">Permanent Population Tracking</h3>
+              <p class="text-muted" style="margin:0; font-size:0.9rem;">Track exact grade populations today, in 5 years, and in 10 years so buyers and collectors can verify true scarcity instantly.</p>
+              <a href="verify.html?cert=C9828786" class="text-green" style="font-size:0.85rem; font-weight:600; margin-top:auto;">See Pop Report →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Graded Cards -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Hall of Low Pop</p>
+            <h2 class="section-title" data-i18n="bestTitle">Some of Our Best Graded Cards</h2>
+            <p class="text-muted">Click any graded slab below to view its grades, Population Report, and lab inspection photos.</p>
+          </div>
+          <div class="grid-4" id="bestCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Services Snapshot -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Services Overview</p>
+            <h2 class="section-title">Clear Turnarounds. Full Transparency.</h2>
+            <p class="text-muted">Choose the service level that fits your collection — view full pricing and submit cards online.</p>
+          </div>
+          <div class="grid-2" style="max-width:52rem; margin-inline:auto;">
+            <div class="card card-hover" style="display:flex; flex-direction:column;">
+              <span class="badge" style="align-self:flex-start;">7–10 business days</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Standard Grading</h3>
+              <p class="text-muted" style="font-size:0.9rem; margin:0 0 1.25rem; flex:1;">Full 1–10 grading, 4 transparent subgrades, lab inspection photos, QR verification, and permanent Pop Report entry.</p>
+              <a class="btn btn-primary w-full" href="services.html?tier=Standard">See Pricing &amp; Order</a>
+            </div>
+            <div class="card card-hover" style="display:flex; flex-direction:column;">
+              <span class="badge" style="align-self:flex-start;">2–3 business days</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Express Priority</h3>
+              <p class="text-muted" style="font-size:0.9rem; margin:0 0 1.25rem; flex:1;">Front-of-queue grading with priority optical imaging, full subgrade report, and fast return dispatch.</p>
+              <a class="btn btn-outline w-full" href="services.html?tier=Express">See Pricing &amp; Order</a>
+            </div>
+          </div>
+          <div style="margin-top:3rem; text-align:center;">
+            <p class="text-muted" style="font-size:0.82rem; margin-bottom:1rem;">SUPPORTED TRADING CARD GAMES — STARTING WITH POKÉMON</p>
+            <ul class="games-strip">
+              <li class="game-chip is-live"><img src="assets/pokemon.webp" alt="Pokémon" /><span class="game-chip-status">Available Now</span></li>
+              <li class="game-chip is-soon"><img src="assets/one-piece.webp" alt="One Piece" /><span class="game-chip-status">Coming Soon</span></li>
+              <li class="game-chip is-soon"><img src="assets/magic-the-gathering.webp" alt="Magic: The Gathering" /><span class="game-chip-status">Coming Soon</span></li>
+              <li class="game-chip is-soon"><img src="assets/lorcana.webp" alt="Lorcana" /><span class="game-chip-status">Coming Soon</span></li>
+              <li class="game-chip is-soon"><img src="assets/flesh-and-blood.webp" alt="Flesh and Blood" /><span class="game-chip-status">Coming Soon</span></li>
+              <li class="game-chip is-soon"><img src="assets/dragon-ball-super.webp" alt="Dragon Ball Super" /><span class="game-chip-status">Coming Soon</span></li>
+              <li class="game-chip is-soon"><img src="assets/digimon.webp" alt="Digimon" /><span class="game-chip-status">Coming Soon</span></li>
+              <li class="game-chip is-soon"><img src="assets/star-wars-unlimited.webp" alt="Star Wars: Unlimited" /><span class="game-chip-status">Coming Soon</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+    <script type="module" src="slab3d.js"></script>
+  </body>
+</html>

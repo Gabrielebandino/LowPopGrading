@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07E42B" />
+    <title>Services &amp; Online Order | LowPopGrading</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="services">
+    <div id="site-header"></div>
+
+    <main style="flex: 1;">
+      <div class="page-banner">
+        <div class="container">
+          <p class="kicker">Services &amp; Online Order</p>
+          <h1>Grading Tiers &amp; Card Database Order Builder</h1>
+          <p>Compare turnaround times and select your exact cards from our built-in card database to auto-fill your submission.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid-2" style="max-width:48rem; margin:0 auto 3rem;">
+            <div class="card">
+              <span class="badge">7–10 days</span>
+              <h3 style="margin:0.65rem 0 0.2rem;">Standard</h3>
+              <div style="font-size:1.7rem; font-weight:800;">€20 <span class="text-muted" style="font-size:0.8rem;">/ card</span></div>
+              <p class="text-muted" style="font-size:0.85rem;">Full 1–10 grading, 4 subgrades, QR defect report &amp; Pop entry.</p>
+              <button type="button" class="btn btn-outline w-full btn-sm" data-pick-tier="Standard">Select Standard</button>
+            </div>
+            <div class="card">
+              <span class="badge">2–3 days</span>
+              <h3 style="margin:0.65rem 0 0.2rem;">Express</h3>
+              <div style="font-size:1.7rem; font-weight:800;">€35 <span class="text-muted" style="font-size:0.8rem;">/ card</span></div>
+              <p class="text-muted" style="font-size:0.85rem;">Front-of-queue grading with priority microscope capture.</p>
+              <button type="button" class="btn btn-outline w-full btn-sm" data-pick-tier="Express">Select Express</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <span class="badge badge-green" style="margin-bottom:0.6rem;">Pokémon TCG Database</span>
+              <h2 style="margin:0 0 0.35rem; font-size:1.35rem;">1. Find Your Pokémon Card</h2>
+              <p class="text-muted" style="font-size:0.86rem; margin:0 0 0.85rem;">
+                Enter the Pokémon name and optional card number in its set (e.g. <strong>Charizard</strong> + <strong>199</strong>, or <strong>Gengar</strong> + <strong>5</strong>). Click the matching picture to confirm.
+              </p>
+
+              <div class="tcg-pills" aria-label="Supported games">
+                <span class="tcg-pill is-active">Pokémon · Live</span>
+                <span class="tcg-pill">One Piece · Coming Soon</span>
+                <span class="tcg-pill">MTG · Coming Soon</span>
+                <span class="tcg-pill">Lorcana · Coming Soon</span>
+                <span class="tcg-pill">Digimon · Coming Soon</span>
+              </div>
+
+              <form id="pokeSearchForm" style="display:grid; grid-template-columns:1fr 120px auto; gap:0.5rem;">
+                <input id="pokeNameInput" class="input" placeholder="Pokémon name (e.g. Gengar)" required />
+                <input id="pokeNumberInput" class="input" placeholder="No. (e.g. 199)" />
+                <button type="submit" class="btn btn-primary">Search</button>
+              </form>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-top:0.65rem; font-size:0.78rem;">
+                <span class="text-muted">Quick examples:</span>
+                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Gengar" data-quick-num="5">Gengar #5</button>
+                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Charizard" data-quick-num="199">Charizard #199</button>
+                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Pikachu" data-quick-num="58">Pikachu #58</button>
+              </div>
+
+              <div id="pokeStatus" class="text-muted" style="font-size:0.8rem; margin-top:0.6rem;"></div>
+              <div id="pokeConfirmContainer"></div>
+              <div id="pokeResultsGrid" class="poke-results-grid"></div>
+            </div>
+
+            <form id="orderForm" class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+                <span class="badge" id="orderFormBadge">Online Order</span>
+                <span id="editingDraftLabel" class="text-muted" style="font-size:0.78rem;"></span>
+              </div>
+              <h2 style="margin:0 0 0.85rem; font-size:1.35rem;">2. Your Submission Cart</h2>
+
+              <div id="orderLoginGate" style="display:none; padding:1rem; border:1px solid var(--border-strong); border-left:3px solid var(--accent); background:var(--bg-subtle); margin-bottom:1rem;">
+                <strong style="display:block; margin-bottom:0.25rem; font-size:0.92rem;">Login Required to Create or Save Orders</strong>
+                <p class="text-muted" style="font-size:0.82rem; margin:0 0 0.75rem;">Build your card list now, then sign in (demo: <code>Luca</code> / <code>Luca</code>) to save your draft or complete checkout.</p>
+                <a class="btn btn-primary btn-sm" href="account.html?next=services.html">Sign In to Continue →</a>
+              </div>
+
+              <div class="field">
+                <label class="label" for="orderTierSelect">Service Level</label>
+                <select id="orderTierSelect" class="select">
+                  <option value="Standard">Standard — €20 / card (7–10 business days)</option>
+                  <option value="Express">Express — €35 / card (2–3 business days)</option>
+                </select>
+              </div>
+
+              <div id="orderCartList" style="display:flex; flex-direction:column; gap:0.5rem; margin:1rem 0;"></div>
+              <div id="orderTotals" style="border-top:1px solid var(--border); padding-top:0.85rem; margin-bottom:1rem;"></div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <button type="button" id="saveDraftBtn" class="btn btn-outline btn-lg">Save Draft (Pay Later)</button>
+                <button type="submit" id="payNowOrderBtn" class="btn btn-primary btn-lg">Pay &amp; Submit</button>
+              </div>
+              <p class="text-muted" style="font-size:0.78rem; margin:0.65rem 0 0;">
+                Saved drafts and submitted orders can be reviewed or paid anytime in <a href="account.html" class="text-green">Your Account</a>.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
