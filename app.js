@@ -692,8 +692,93 @@ if (typeof document !== "undefined") {
     `).join("");
   }
 
-  // ---------- Services Page: Live Pokémon TCGdex Lookup + Confirm + Order Cart ----------
-  async function searchPokemonCards(nameQuery, numberQuery) {
+  // ---------- Services Page: Live Pokémon TCGdex Lookup (EN/IT/DE/FR/JA/ZH/KO) + Confirm + Manual Entry ----------
+  const CARD_LANG_LABELS = {
+    en: "English",
+    ja: "Japanese",
+    "zh-tw": "Chinese (TW)",
+    "zh-cn": "Chinese (CN)",
+    ko: "Korean",
+    it: "Italian",
+    de: "German",
+    fr: "French",
+  };
+
+  const POKEAPI_LANG_MAP = {
+    ja: ["ja", "ja-Hrkt"],
+    "zh-tw": ["zh-Hant", "zh-Hans"],
+    "zh-cn": ["zh-Hans", "zh-Hant"],
+    ko: ["ko"],
+    fr: ["fr"],
+    de: ["de"],
+    it: ["it"],
+    en: ["en"],
+  };
+
+  // Translate an English Pokémon species name into JA/ZH/KO via free PokéAPI so users can type "Pikachu" for Asian cards
+  async function translateSpeciesName(rawName, cardLang) {
+    if (!["ja", "zh-tw", "zh-cn", "ko"].includes(cardLang)) return rawName;
+    if (/[^\x00-\x7F]/.test(rawName)) return rawName; // Already non-Latin (user typed Japanese/Chinese/Korean directly)
+    const baseWord = rawName.trim().toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9-]/g, "");
+    if (!baseWord) return rawName;
+    try {
+      const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${encodeURIComponent(baseWord)}`);
+      if (!res.ok) return rawName;
+      const data = await res.json();
+      const targets = POKEAPI_LANG_MAP[cardLang] || [];
+      for (const t of targets) {
+        const match = (data.names || []).find((n) => n.language?.name === t);
+        if (match?.name) return match.name;
+      }
+    } catch {}
+    return rawName;
+  }
+
+  function openManualCardForm(prefillName = "", prefillNum = "", prefillLang = "en") {
+    const box = document.getElementById("pokeManualFormBox");
+    if (!box) return;
+    const langLabel = CARD_LANG_LABELS[prefillLang] || "English";
+    box.innerHTML = `
+      <div class="card" style="margin-top:0.85rem; padding:1rem; background:var(--bg-subtle); border-color:var(--border-strong);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+          <strong style="font-size:0.9rem;">Add Card Manually (${langLabel})</strong>
+          <button type="button" id="closeManualCardBtn" class="btn btn-ghost btn-sm">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.5rem;">
+          <input id="manualCardName" class="input" placeholder="Card name (e.g. Pikachu 5th Anniv.)" value="${prefillName.replace(/"/g, "&quot;")}" />
+          <input id="manualCardSet" class="input" placeholder="Set / Promo (e.g. SV-P 5th Anniv.)" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr auto; gap:0.5rem;">
+          <input id="manualCardNumber" class="input" placeholder="Card number (e.g. #153/SV-P)" value="${prefillNum ? "#" + prefillNum.replace(/^#/, "") : ""}" />
+          <button type="button" id="submitManualCardBtn" class="btn btn-accent">Add to List</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("closeManualCardBtn")?.addEventListener("click", () => { box.innerHTML = ""; });
+    document.getElementById("submitManualCardBtn")?.addEventListener("click", () => {
+      const mName = (document.getElementById("manualCardName")?.value || "").trim();
+      const mSet = (document.getElementById("manualCardSet")?.value || "").trim() || `${langLabel} Release`;
+      const mNum = (document.getElementById("manualCardNumber")?.value || "").trim() || "Unnumbered";
+      if (!mName) {
+        showToast("Enter the card name first.");
+        return;
+      }
+      submissionCart.push({
+        id: `MANUAL-${Date.now()}`,
+        game: "Pokémon",
+        name: `${mName} [${langLabel}]`,
+        set: mSet,
+        number: mNum.startsWith("#") ? mNum : `#${mNum}`,
+        image: "",
+      });
+      saveJson("lpg-cart", submissionCart);
+      renderCart();
+      box.innerHTML = "";
+      showToast(`Added ${mName} (${langLabel}) to your order`);
+    });
+  }
+
+  async function searchPokemonCards(nameQuery, numberQuery, cardLang = "en") {
     const grid = document.getElementById("pokeResultsGrid");
     const status = document.getElementById("pokeStatus");
     const confirmBox = document.getElementById("pokeConfirmContainer");
@@ -701,33 +786,45 @@ if (typeof document !== "undefined") {
 
     const name = (nameQuery || "").trim();
     const num = normalizeCardNumber(numberQuery);
+    const langLabel = CARD_LANG_LABELS[cardLang] || "English";
     if (!name) return;
 
     if (confirmBox) confirmBox.innerHTML = "";
-    status.textContent = `Searching Pokémon TCG database for "${name}"${num ? ` #${num}` : ""}...`;
+    status.textContent = `Searching ${langLabel} Pokémon cards for "${name}"${num ? ` #${num}` : ""}...`;
     grid.innerHTML = "";
 
+    // Free TCGdex covers EN/IT/DE/FR/JA/ZH-TW well, but has limited ZH-CN/KO promo coverage
+    const tcgdexSupported = ["en", "it", "de", "fr", "ja", "zh-tw", "zh-cn"];
+    if (!tcgdexSupported.includes(cardLang)) {
+      status.textContent = `${langLabel} promos aren't indexed in the free lookup API yet — use "+ Add Card Manually" below to include it in your order.`;
+      openManualCardForm(name, num, cardLang);
+      return;
+    }
+
     try {
-      const apiLang = ["en", "it", "de", "fr"].includes(currentLang) ? currentLang : "en";
-      const url = `https://api.tcgdex.net/v2/${apiLang}/cards?name=${encodeURIComponent(name)}`;
+      const searchName = await translateSpeciesName(name, cardLang);
+      const url = `https://api.tcgdex.net/v2/${cardLang}/cards?name=${encodeURIComponent(searchName)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("TCGdex unavailable");
       const rawCards = await res.json();
 
-      // Keep cards that have an image and match the optional card number
       const filtered = (Array.isArray(rawCards) ? rawCards : [])
-        .filter((c) => c.image && matchesCardNumber(c.localId, num))
+        .filter((c) => matchesCardNumber(c.localId, num))
+        .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)))
         .slice(0, 24);
 
       if (!filtered.length) {
-        status.textContent = `No Pokémon cards found for "${name}"${num ? ` with number #${num}` : ""}. Try removing the number or checking spelling.`;
+        status.textContent = `No ${langLabel} cards matched "${name}"${num ? ` #${num}` : ""} in the free TCGdex database. Many Asian promos (e.g. TW/CN exclusives) aren't in TCGdex yet — you can add it manually below.`;
+        openManualCardForm(name, num, cardLang);
         return;
       }
 
-      status.textContent = `Showing ${filtered.length} matching card(s). Click the card picture to verify and add it.`;
+      status.textContent = `Showing ${filtered.length} ${langLabel} card(s)${searchName !== name ? ` (searched "${searchName}")` : ""}. Click a card to verify and add it.`;
       grid.innerHTML = filtered.map((c) => `
-        <button type="button" class="poke-card-option" data-tcgdex-id="${c.id}" data-tcgdex-lang="${apiLang}">
-          <img src="${c.image}/low.webp" alt="${c.name}" loading="lazy" />
+        <button type="button" class="poke-card-option" data-tcgdex-id="${c.id}" data-tcgdex-lang="${cardLang}">
+          ${c.image
+            ? `<img src="${c.image}/low.webp" alt="${c.name}" loading="lazy" />`
+            : `<div style="aspect-ratio:245/342; background:var(--bg-subtle); border:1px dashed var(--border-strong); display:flex; align-items:center; justify-content:center; font-size:0.7rem; padding:0.4rem; text-align:center;" class="text-muted">No preview image</div>`}
           <div style="font-weight:700; font-size:0.78rem; line-height:1.2;">${c.name}</div>
           <div class="text-muted" style="font-size:0.7rem;">#${c.localId} · ${c.id.split("-")[0].toUpperCase()}</div>
         </button>
@@ -737,7 +834,7 @@ if (typeof document !== "undefined") {
         btn.addEventListener("click", () => openPokemonConfirm(btn.dataset.tcgdexId, btn.dataset.tcgdexLang));
       });
     } catch {
-      status.textContent = "Could not reach live Pokémon API (offline?). Showing local Pokémon cards instead.";
+      status.textContent = "Could not reach live Pokémon API (offline?). Use '+ Add Card Manually' below or pick from local fallback cards.";
       const fallback = CARD_DATABASE.filter((c) => c.game === "Pokémon");
       grid.innerHTML = fallback.map((c) => `
         <button type="button" class="poke-card-option" data-local-id="${c.id}">
@@ -776,7 +873,9 @@ if (typeof document !== "undefined") {
 
       confirmBox.innerHTML = `
         <div class="poke-confirm-box">
-          <img src="${imgHigh}" alt="${detail.name}" style="width:100%; background:#fff;" />
+          ${imgHigh
+            ? `<img src="${imgHigh}" alt="${detail.name}" style="width:100%; background:#fff;" />`
+            : `<div style="aspect-ratio:245/342; border:1px dashed var(--border-strong); background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:0.78rem; padding:0.75rem; text-align:center;" class="text-muted">No scan preview in database</div>`}
           <div>
             <span class="badge badge-green" style="margin-bottom:0.45rem;">Confirm Card</span>
             <h3 style="margin:0 0 0.25rem; font-size:1.15rem;">${detail.name}</h3>
@@ -888,16 +987,27 @@ if (typeof document !== "undefined") {
       e.preventDefault();
       searchPokemonCards(
         document.getElementById("pokeNameInput").value,
-        document.getElementById("pokeNumberInput").value
+        document.getElementById("pokeNumberInput").value,
+        document.getElementById("pokeCardLang")?.value || "en"
+      );
+    });
+    document.getElementById("openManualCardBtn")?.addEventListener("click", () => {
+      openManualCardForm(
+        document.getElementById("pokeNameInput")?.value || "",
+        document.getElementById("pokeNumberInput")?.value || "",
+        document.getElementById("pokeCardLang")?.value || "en"
       );
     });
     document.querySelectorAll("[data-quick-poke]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nameInp = document.getElementById("pokeNameInput");
         const numInp = document.getElementById("pokeNumberInput");
+        const langSel = document.getElementById("pokeCardLang");
+        const qLang = btn.dataset.quickLang || "en";
         if (nameInp) nameInp.value = btn.dataset.quickPoke;
         if (numInp) numInp.value = btn.dataset.quickNum || "";
-        searchPokemonCards(btn.dataset.quickPoke, btn.dataset.quickNum || "");
+        if (langSel) langSel.value = qLang;
+        searchPokemonCards(btn.dataset.quickPoke, btn.dataset.quickNum || "", qLang);
       });
     });
     tierSel?.addEventListener("change", renderCart);

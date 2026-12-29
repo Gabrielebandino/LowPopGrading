@@ -58,22 +58,37 @@
                 <span class="tcg-pill">Digimon · Coming Soon</span>
               </div>
 
-              <form id="pokeSearchForm" style="display:grid; grid-template-columns:1fr 120px auto; gap:0.5rem;">
-                <input id="pokeNameInput" class="input" placeholder="Pokémon name (e.g. Gengar)" required />
-                <input id="pokeNumberInput" class="input" placeholder="No. (e.g. 199)" />
+              <form id="pokeSearchForm" style="display:grid; grid-template-columns:1fr 110px 125px auto; gap:0.5rem;">
+                <input id="pokeNameInput" class="input" placeholder="Pokémon name (e.g. Pikachu)" required />
+                <input id="pokeNumberInput" class="input" placeholder="No. (e.g. 153)" />
+                <select id="pokeCardLang" class="select" aria-label="Card language">
+                  <option value="en">English</option>
+                  <option value="ja">Japanese</option>
+                  <option value="zh-tw">Chinese (TW)</option>
+                  <option value="zh-cn">Chinese (CN)</option>
+                  <option value="ko">Korean</option>
+                  <option value="it">Italian</option>
+                  <option value="de">German</option>
+                  <option value="fr">French</option>
+                </select>
                 <button type="submit" class="btn btn-primary">Search</button>
               </form>
 
               <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-top:0.65rem; font-size:0.78rem;">
                 <span class="text-muted">Quick examples:</span>
-                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Gengar" data-quick-num="5">Gengar #5</button>
-                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Charizard" data-quick-num="199">Charizard #199</button>
-                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Pikachu" data-quick-num="58">Pikachu #58</button>
+                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Gengar" data-quick-num="5" data-quick-lang="en">Gengar #5 (EN)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Charizard" data-quick-num="199" data-quick-lang="en">Charizard #199 (EN)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-quick-poke="Pikachu" data-quick-num="" data-quick-lang="ja">Pikachu (JP)</button>
               </div>
 
               <div id="pokeStatus" class="text-muted" style="font-size:0.8rem; margin-top:0.6rem;"></div>
               <div id="pokeConfirmContainer"></div>
               <div id="pokeResultsGrid" class="poke-results-grid"></div>
+              <div id="pokeManualWrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <span class="text-muted" style="font-size:0.8rem;">Missing promo or Asian-exclusive card?</span>
+                <button type="button" id="openManualCardBtn" class="btn btn-outline btn-sm">+ Add Card Manually</button>
+              </div>
+              <div id="pokeManualFormBox"></div>
             </div>
 
             <form id="orderForm" class="card">
