@@ -51,6 +51,7 @@ body {
   display: flex;
   flex-direction: column;
   line-height: 1.55;
+  overflow-x: clip;
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -168,7 +169,14 @@ button { cursor: pointer; }
   height: 4.75rem;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .brand-link {
@@ -181,6 +189,12 @@ button { cursor: pointer; }
 }
 
 .brand-logo { height: 2.75rem; width: auto; object-fit: contain; display: block; }
+
+@media (max-width: 639px) {
+  .header-inner { height: 3.85rem; gap: 0.5rem; }
+  .brand-logo { height: 2.1rem; }
+  .hide-xs { display: none !important; }
+}
 
 .desktop-nav {
   display: none;
@@ -298,11 +312,11 @@ button { cursor: pointer; }
 .lang-option:hover { background: var(--bg-subtle); color: var(--fg); }
 .lang-option.is-active { font-weight: 700; color: var(--accent-text); }
 
-/* Mobile Drawer */
+/* Mobile Drawer — PSA-style Left-Anchored Slide-Out Drawer */
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 70;
   display: none;
 }
@@ -310,24 +324,52 @@ button { cursor: pointer; }
 .drawer {
   position: fixed;
   top: 0;
-  right: 0;
+  left: 0;
   bottom: 0;
-  width: min(84vw, 300px);
+  width: min(86vw, 320px);
   background: var(--bg);
   color: var(--fg);
-  border-left: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
   z-index: 75;
-  padding: 1.25rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  transform: translateX(100%);
+  transform: translateX(-100%);
   transition: transform 0.22s ease;
 }
 .drawer.is-open { transform: translateX(0); }
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.15rem;
+  background: #1a1026;
+  color: #ffffff;
+  border-bottom: 2px solid var(--accent);
+}
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+}
 .drawer .nav-link {
   border-bottom: 1px solid var(--border);
-  padding: 0.75rem 0.5rem;
+  padding: 0.95rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+.drawer .nav-link.is-active {
+  border-left: 4px solid var(--accent);
+  padding-left: calc(1.25rem - 4px);
+}
+.drawer-footer {
+  padding: 1rem 1.25rem 1.35rem;
+  border-top: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
 }
 
 /* Views */
@@ -1184,6 +1226,112 @@ html[data-theme="dark"] .pop-fill {
 
 .site-footer .text-muted { color: #9ca3af; }
 .site-footer a:hover { color: #ffffff; text-decoration: underline; }
+
+/* Responsive Form & Mobile Polish (PSA-inspired compact mobile UX) */
+.poke-search-grid {
+  display: grid;
+  grid-template-columns: 1fr 110px 125px auto;
+  gap: 0.5rem;
+}
+
+.order-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.manual-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+@media (max-width: 639px) {
+  .container { padding-inline: 1rem; }
+  .section { padding: 2.75rem 0; }
+  .section-head { margin-bottom: 1.75rem; text-align: left; }
+  .lpg-hero { padding: 2.25rem 0 2.75rem; }
+  .page-banner { padding: 2rem 0; }
+  .card { padding: 1.15rem; }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  .hero-actions .btn { width: 100%; padding-inline: 0.75rem; }
+  .hero-metrics { padding-top: 1.1rem; }
+  .hero-metrics > div { padding-inline: 0.6rem; }
+  .hero-metrics strong { font-size: 1.15rem; }
+  .hero-metrics span { font-size: 0.72rem; }
+  .hero-slab-3d { height: 350px; }
+
+  /* Horizontal snap carousel for Hall of Low Pop on mobile (PSA-style swipe strip) */
+  #bestCardsGrid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    padding-bottom: 0.5rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  #bestCardsGrid > a {
+    flex: 0 0 76vw;
+    max-width: 280px;
+    scroll-snap-align: start;
+  }
+
+  /* 2-col compact games grid on mobile */
+  .games-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .game-chip { width: 100%; height: 4.75rem; }
+
+  /* Swipeable single-row filter tabs (PSA mobile pattern) */
+  .tcg-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+  .tcg-pill { flex: 0 0 auto; min-height: 38px; display: inline-flex; align-items: center; }
+
+  /* Stack Pokémon search bar cleanly with 16px inputs (prevents iOS focus zoom) */
+  .input, .select, .textarea { font-size: 16px; min-height: 44px; }
+  .btn { min-height: 42px; }
+  .btn-sm { min-height: 36px; }
+  .poke-search-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .poke-search-name,
+  .poke-search-btn {
+    grid-column: 1 / -1;
+  }
+  .order-action-grid,
+  .manual-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .poke-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-height: 360px;
+  }
+
+  /* Vertical mobile order tracker with crisp dividers */
+  .tracker-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+  }
+  .tracker-step:last-child { border-bottom: 0; }
+
+  .site-footer { padding: 2.25rem 0 1.5rem; }
+  .toast { left: 1rem; right: 1rem; bottom: 1rem; text-align: center; }
+}
 
 .toast {
   position: fixed;

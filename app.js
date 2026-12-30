@@ -491,18 +491,20 @@ if (typeof document !== "undefined") {
       headerHost.innerHTML = `
         <header class="site-header">
           <div class="container header-inner">
-            <a class="brand-link" href="${rootUrl("index.html")}" aria-label="LowPopGrading Home">
-              <img alt="LowPopGrading" class="brand-logo" src="${rootUrl("assets/lpg.png")}" />
-            </a>
+            <div class="header-left">
+              <button type="button" id="mobileMenuBtn" class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="Open menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </button>
+              <a class="brand-link" href="${rootUrl("index.html")}" aria-label="LowPopGrading Home">
+                <img alt="LowPopGrading" class="brand-logo" src="${rootUrl("assets/lpg.png")}" />
+              </a>
+            </div>
             <nav class="desktop-nav" aria-label="Primary">${linksHtml}</nav>
             <div class="header-actions">
-              <button type="button" id="mobileMenuBtn" class="btn btn-outline btn-icon mobile-menu-btn" aria-label="Open menu">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-              </button>
-              <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon" aria-label="Toggle theme" title="Switch White / Dark theme">
+              <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon hide-xs" aria-label="Toggle theme" title="Switch White / Dark theme">
                 <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
               </button>
-              <div class="lang-wrap">
+              <div class="lang-wrap hide-xs">
                 <button type="button" id="langBtn" class="btn btn-ghost btn-sm" aria-label="Language" aria-expanded="false">
                   <span id="langBadge">EN</span> ▾
                 </button>
@@ -519,12 +521,30 @@ if (typeof document !== "undefined") {
         </header>
         <div id="drawerOverlay" class="drawer-overlay"></div>
         <aside id="mobileDrawer" class="drawer" aria-label="Mobile menu">
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.75rem; border-bottom:1px solid var(--border); margin-bottom:0.5rem;">
-            <strong>LowPopGrading</strong>
-            <button type="button" id="closeDrawerBtn" class="btn btn-ghost btn-icon" aria-label="Close">✕</button>
+          <div class="drawer-head">
+            <img alt="LowPopGrading" src="${rootUrl("assets/lpg.png")}" style="height:2rem; width:auto;" />
+            <button type="button" id="closeDrawerBtn" class="btn btn-ghost btn-icon" style="color:#ffffff;" aria-label="Close">✕</button>
           </div>
-          ${linksHtml}
-          <a class="nav-link${currentPage === "account" ? " is-active" : ""}" href="${pageUrl("account.html")}">${demoUser ? `My Orders (${demoUser})` : "Login"}</a>
+          <div class="drawer-links">
+            ${linksHtml}
+            <a class="nav-link${currentPage === "account" ? " is-active" : ""}" href="${pageUrl("account.html")}">${demoUser ? `My Orders (${demoUser})` : "Login"}</a>
+            <a class="nav-link${currentPage === "affiliates" ? " is-active" : ""}" href="${pageUrl("affiliates.html")}">Work With Us · Affiliates</a>
+          </div>
+          <div class="drawer-footer">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--fg-muted);">Appearance</span>
+              <button type="button" id="drawerThemeBtn" class="btn btn-outline btn-sm">Switch Theme</button>
+            </div>
+            <div>
+              <span style="display:block; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--fg-muted); margin-bottom:0.4rem;">Language</span>
+              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.35rem;">
+                <button type="button" class="btn btn-outline btn-sm" data-lang="en">EN</button>
+                <button type="button" class="btn btn-outline btn-sm" data-lang="it">IT</button>
+                <button type="button" class="btn btn-outline btn-sm" data-lang="de">DE</button>
+                <button type="button" class="btn btn-outline btn-sm" data-lang="fr">FR</button>
+              </div>
+            </div>
+          </div>
         </aside>
       `;
     }
@@ -602,11 +622,13 @@ if (typeof document !== "undefined") {
   try { savedTheme = localStorage.getItem("lpg-theme") || "light"; } catch {}
   applyTheme(savedTheme);
 
-  themeToggleBtn?.addEventListener("click", () => {
+  const toggleThemeAction = () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
     showToast(`Switched to ${next === "dark" ? "Dark" : "White"} theme`);
-  });
+  };
+  themeToggleBtn?.addEventListener("click", toggleThemeAction);
+  document.getElementById("drawerThemeBtn")?.addEventListener("click", toggleThemeAction);
 
   // ---------- Language Switcher ----------
   const langBtn = document.getElementById("langBtn");
@@ -749,11 +771,11 @@ if (typeof document !== "undefined") {
           <strong style="font-size:0.9rem;">Add Card Manually (${langLabel})</strong>
           <button type="button" id="closeManualCardBtn" class="btn btn-ghost btn-sm">✕</button>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.5rem;">
+        <div class="manual-card-grid" style="margin-bottom:0.5rem;">
           <input id="manualCardName" class="input" placeholder="Card name (e.g. Pikachu 5th Anniv.)" value="${prefillName.replace(/"/g, "&quot;")}" />
           <input id="manualCardSet" class="input" placeholder="Set / Promo (e.g. SV-P 5th Anniv.)" />
         </div>
-        <div style="display:grid; grid-template-columns:1fr auto; gap:0.5rem;">
+        <div class="manual-card-grid">
           <input id="manualCardNumber" class="input" placeholder="Card number (e.g. #153/SV-P)" value="${prefillNum ? "#" + prefillNum.replace(/^#/, "") : ""}" />
           <button type="button" id="submitManualCardBtn" class="btn btn-accent">Add to List</button>
         </div>

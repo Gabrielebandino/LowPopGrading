@@ -58,8 +58,8 @@
                 <span class="tcg-pill">Digimon · Coming Soon</span>
               </div>
 
-              <form id="pokeSearchForm" style="display:grid; grid-template-columns:1fr 110px 125px auto; gap:0.5rem;">
-                <input id="pokeNameInput" class="input" placeholder="Pokémon name (e.g. Pikachu)" required />
+              <form id="pokeSearchForm" class="poke-search-grid">
+                <input id="pokeNameInput" class="input poke-search-name" placeholder="Pokémon name (e.g. Pikachu)" required />
                 <input id="pokeNumberInput" class="input" placeholder="No. (e.g. 153)" />
                 <select id="pokeCardLang" class="select" aria-label="Card language">
                   <option value="en">English</option>
@@ -71,7 +71,7 @@
                   <option value="de">German</option>
                   <option value="fr">French</option>
                 </select>
-                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="submit" class="btn btn-primary poke-search-btn">Search</button>
               </form>
 
               <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-top:0.65rem; font-size:0.78rem;">
@@ -115,7 +115,7 @@
               <div id="orderCartList" style="display:flex; flex-direction:column; gap:0.5rem; margin:1rem 0;"></div>
               <div id="orderTotals" style="border-top:1px solid var(--border); padding-top:0.85rem; margin-bottom:1rem;"></div>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+              <div class="order-action-grid">
                 <button type="button" id="saveDraftBtn" class="btn btn-outline btn-lg">Save Draft (Pay Later)</button>
                 <button type="submit" id="payNowOrderBtn" class="btn btn-primary btn-lg">Pay &amp; Submit</button>
               </div>
