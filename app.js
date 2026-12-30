@@ -419,6 +419,10 @@ if (typeof module !== "undefined" && module.exports) {
 if (typeof document !== "undefined") {
   const currentPage = document.body.dataset.page || "home";
   const params = new URLSearchParams(location.search);
+  const inPages = /\/pages\//.test(location.pathname);
+  const rootUrl = (p) => (inPages ? "../" + p : p);
+  const pageUrl = (p) => (inPages ? p : "pages/" + p);
+  const assetUrl = (src) => (!src || /^https?:\/\//i.test(src) || src.startsWith("../") ? src : rootUrl(src));
 
   const loadJson = (key, fallback) => {
     try {
@@ -458,15 +462,16 @@ if (typeof document !== "undefined") {
     const headerHost = document.getElementById("site-header");
     if (headerHost) {
       const navItems = [
-        { page: "home", href: "index.html", key: "navHome", label: "Home" },
-        { page: "services", href: "services.html", key: "navServices", label: "Services & Order" },
-        { page: "tutorial", href: "tutorial.html", key: "navTutorial", label: "How to Pack" },
-        { page: "verify", href: "verify.html", key: "navVerify", label: "QR Verify" },
+        { page: "home", href: rootUrl("index.html"), key: "navHome", label: "Home" },
+        { page: "services", href: pageUrl("services.html"), key: "navServices", label: "Services & Order" },
+        { page: "tutorial", href: pageUrl("tutorial.html"), key: "navTutorial", label: "How to Pack" },
+        { page: "verify", href: pageUrl("verify.html"), key: "navVerify", label: "QR Verify" },
       ];
       const linksHtml = navItems
         .map((n) => `<a class="nav-link${currentPage === n.page ? " is-active" : ""}" href="${n.href}" data-i18n="${n.key}">${n.label}</a>`)
         .join("");
 
+      const loginNext = inPages ? (location.pathname.split("/").pop() || "services.html") : "../index.html";
       const userControlHtml = demoUser
         ? `
           <div class="lang-wrap">
@@ -474,20 +479,20 @@ if (typeof document !== "undefined") {
               <span>${demoUser}</span> ▾
             </button>
             <div id="userDropdown" class="lang-dropdown" style="min-width:11.5rem;" role="menu">
-              <a class="lang-option" href="account.html"><span>My Orders</span></a>
-              <a class="lang-option" href="account.html?tab=draft"><span>Saved Drafts</span></a>
-              <a class="lang-option" href="services.html"><span>Create Order</span></a>
+              <a class="lang-option" href="${pageUrl("account.html")}"><span>My Orders</span></a>
+              <a class="lang-option" href="${pageUrl("account.html?tab=draft")}"><span>Saved Drafts</span></a>
+              <a class="lang-option" href="${pageUrl("services.html")}"><span>Create Order</span></a>
               <button type="button" id="navLogoutBtn" class="lang-option" style="color:#c81e1e; font-weight:600;"><span>Log Out</span></button>
             </div>
           </div>
         `
-        : `<a class="btn btn-accent" href="account.html?next=${encodeURIComponent(location.pathname.split("/").pop() || "index.html")}">Login</a>`;
+        : `<a class="btn btn-accent" href="${pageUrl("account.html?next=" + encodeURIComponent(loginNext))}">Login</a>`;
 
       headerHost.innerHTML = `
         <header class="site-header">
           <div class="container header-inner">
-            <a class="brand-link" href="index.html" aria-label="LowPopGrading Home">
-              <img alt="LowPopGrading" class="brand-logo" src="assets/lpg.png" />
+            <a class="brand-link" href="${rootUrl("index.html")}" aria-label="LowPopGrading Home">
+              <img alt="LowPopGrading" class="brand-logo" src="${rootUrl("assets/lpg.png")}" />
             </a>
             <nav class="desktop-nav" aria-label="Primary">${linksHtml}</nav>
             <div class="header-actions">
@@ -519,7 +524,7 @@ if (typeof document !== "undefined") {
             <button type="button" id="closeDrawerBtn" class="btn btn-ghost btn-icon" aria-label="Close">✕</button>
           </div>
           ${linksHtml}
-          <a class="nav-link${currentPage === "account" ? " is-active" : ""}" href="account.html">${demoUser ? `My Orders (${demoUser})` : "Login"}</a>
+          <a class="nav-link${currentPage === "account" ? " is-active" : ""}" href="${pageUrl("account.html")}">${demoUser ? `My Orders (${demoUser})` : "Login"}</a>
         </aside>
       `;
     }
@@ -532,7 +537,7 @@ if (typeof document !== "undefined") {
             <div class="grid-4" style="margin-bottom:2rem;">
               <div>
                 <div class="brand-link" style="margin-bottom:0.65rem;">
-                  <img alt="LowPopGrading" class="brand-logo" src="assets/lpg.png" style="height:2.25rem; width:auto;" />
+                  <img alt="LowPopGrading" class="brand-logo" src="${rootUrl("assets/lpg.png")}" style="height:2.25rem; width:auto;" />
                 </div>
                 <p class="text-muted" style="font-size:0.85rem; margin:0;">
                   Precision trading card grading, live Pop Reports, and QR microscope verification.
@@ -541,16 +546,16 @@ if (typeof document !== "undefined") {
               <div>
                 <strong style="display:block; margin-bottom:0.6rem; font-size:0.9rem;">Grading</strong>
                 <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.85rem;" class="text-muted">
-                  <a href="services.html">Services &amp; Pricing</a>
-                  <a href="tutorial.html">How to Pack &amp; Ship</a>
-                  <a href="verify.html">QR Certificate &amp; Pop Report</a>
-                  <a href="account.html">Order Tracking Portal</a>
+                  <a href="${pageUrl("services.html")}">Services &amp; Pricing</a>
+                  <a href="${pageUrl("tutorial.html")}">How to Pack &amp; Ship</a>
+                  <a href="${pageUrl("verify.html")}">QR Certificate &amp; Pop Report</a>
+                  <a href="${pageUrl("account.html")}">Order Tracking Portal</a>
                 </div>
               </div>
               <div>
                 <strong style="display:block; margin-bottom:0.6rem; font-size:0.9rem;">Work With Us</strong>
                 <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.85rem;" class="text-muted">
-                  <a href="affiliates.html">Affiliate Program (Shops &amp; Pages)</a>
+                  <a href="${pageUrl("affiliates.html")}">Affiliate Program (Shops &amp; Pages)</a>
                   <a href="mailto:support@lowpopgrading.com?subject=LowPopGrading%20Partner%20Inquiry">Partner Inquiries</a>
                 </div>
               </div>
@@ -635,7 +640,7 @@ if (typeof document !== "undefined") {
   document.getElementById("navLogoutBtn")?.addEventListener("click", () => {
     demoUser = null;
     saveJson("lpg-user", null);
-    location.href = "index.html";
+    location.href = rootUrl("index.html");
   });
 
   langBtn?.addEventListener("click", (e) => {
@@ -676,7 +681,7 @@ if (typeof document !== "undefined") {
       { cert: "C9828786", slot: "Slot 4 · #C9828786", pop: "Pop 3 in Grade 10" },
     ];
     grid.innerHTML = showcaseCards.map((item) => `
-      <a href="verify.html?cert=${item.cert}" class="card card-hover" style="display:flex; flex-direction:column; gap:0.75rem; padding:1rem; color:inherit;">
+      <a href="${pageUrl("verify.html?cert=" + item.cert)}" class="card card-hover" style="display:flex; flex-direction:column; gap:0.75rem; padding:1rem; color:inherit;">
         <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.55rem; border-bottom:1px solid var(--border);">
           <span style="font-size:0.72rem; font-weight:700; color:var(--fg-muted);">${item.slot}</span>
           <span style="background:#111111; color:#ffffff; font-weight:800; font-size:0.74rem; padding:0.18rem 0.5rem;">10 <span style="color:#07E42B;">GEM MINT</span></span>
@@ -926,7 +931,7 @@ if (typeof document !== "undefined") {
       cartEl.innerHTML = submissionCart.map((c, idx) => `
         <div class="db-row">
           <div style="display:flex; align-items:center; gap:0.65rem; min-width:0;">
-            ${c.image ? `<img src="${c.image}" alt="${c.name}" class="cart-thumb" />` : ""}
+            ${c.image ? `<img src="${assetUrl(c.image)}" alt="${c.name}" class="cart-thumb" />` : ""}
             <div style="min-width:0;">
               <div style="font-weight:600; font-size:0.85rem;">${idx + 1}. ${c.name}</div>
               <div class="text-muted" style="font-size:0.74rem;">${c.set} · ${c.number}</div>
@@ -1165,7 +1170,7 @@ if (typeof document !== "undefined") {
               </div>
               <div style="height:260px; overflow:hidden; background:#141619; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border);">
                 <img
-                  src="${photo.image}"
+                  src="${assetUrl(photo.image)}"
                   alt="${photo.title}"
                   loading="lazy"
                   style="width:100%; height:100%; object-fit:${photo.zoom > 1 ? "cover" : "contain"}; object-position:${photo.objectPosition}; transform:scale(${photo.zoom}); transform-origin:${photo.objectPosition};"
@@ -1248,7 +1253,7 @@ if (typeof document !== "undefined") {
 
       const cardsHtml = (ord.cards || []).map((c) => {
         const label = typeof c === "string" ? c : `${c.name} — ${c.set} (${c.number})`;
-        const thumb = typeof c === "object" && c.image ? `<img src="${c.image}" alt="${c.name}" class="cart-thumb" />` : "";
+        const thumb = typeof c === "object" && c.image ? `<img src="${assetUrl(c.image)}" alt="${c.name}" class="cart-thumb" />` : "";
         return `<div style="display:flex; align-items:center; gap:0.6rem; padding:0.4rem 0; border-bottom:1px solid var(--border);">${thumb}<span style="font-size:0.86rem;">${label}</span></div>`;
       }).join("");
 
@@ -1341,7 +1346,7 @@ if (typeof document !== "undefined") {
       demoUser = "Luca";
       saveJson("lpg-user", demoUser);
       const next = params.get("next");
-      if (next && /^[a-z-]+\.html(\?[a-zA-Z0-9_=&-]+)?$/.test(next)) {
+      if (next && /^(\.\.\/)?[a-z-]+\.html(\?[a-zA-Z0-9_=&-]+)?$/.test(next)) {
         location.href = next;
         return;
       }
@@ -1442,7 +1447,7 @@ if (typeof document !== "undefined") {
 
             <div class="grading-card-body">
               <div class="grading-card-thumb" style="border:1px solid var(--border); background:var(--bg-subtle); padding:0.35rem;">
-                ${c.image ? `<img src="${c.image}" alt="${c.name}" style="width:100%; aspect-ratio:245/342; object-fit:contain;" />` : `<div style="aspect-ratio:245/342; display:flex; align-items:center; justify-content:center; font-size:0.75rem;" class="text-muted">No Scan</div>`}
+                ${c.image ? `<img src="${assetUrl(c.image)}" alt="${c.name}" style="width:100%; aspect-ratio:245/342; object-fit:contain;" />` : `<div style="aspect-ratio:245/342; display:flex; align-items:center; justify-content:center; font-size:0.75rem;" class="text-muted">No Scan</div>`}
               </div>
               <div>
                 <div class="subgrades-bar" style="margin-bottom:1rem;">
